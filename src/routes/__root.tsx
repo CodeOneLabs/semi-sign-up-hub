@@ -84,6 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "매주 함께 성장하는 세미나. 신청하고, 관리하고, 현황을 확인하세요." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "세미나 신청 · Seminar Hub" },
+      { name: "twitter:description", content: "매주 함께 성장하는 세미나. 신청하고, 관리하고, 현황을 확인하세요." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3e811dbb-9f5d-4109-9080-591106e2ede7/id-preview-d5ff4a08--1565082e-d761-4439-a4ca-95f9d02ae57e.lovable.app-1783738807320.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3e811dbb-9f5d-4109-9080-591106e2ede7/id-preview-d5ff4a08--1565082e-d761-4439-a4ca-95f9d02ae57e.lovable.app-1783738807320.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
