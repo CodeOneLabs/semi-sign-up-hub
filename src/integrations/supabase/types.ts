@@ -315,6 +315,7 @@ export type Database = {
           created_at: string
           email: string
           id: string
+          image_path: string | null
           name: string
           status: string
           submitted_by: string | null
@@ -326,6 +327,7 @@ export type Database = {
           created_at?: string
           email: string
           id?: string
+          image_path?: string | null
           name: string
           status?: string
           submitted_by?: string | null
@@ -337,6 +339,7 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
+          image_path?: string | null
           name?: string
           status?: string
           submitted_by?: string | null

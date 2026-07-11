@@ -26,14 +26,20 @@ type Seminar = {
   email: string;
   title: string;
   summary: string;
+  image_path: string | null;
   status: "pending" | "approved" | "rejected";
   created_at: string;
 };
 
+const IMAGE_BUCKET = "seminar-images";
+
 const STATUS_META: Record<Seminar["status"], { label: string; className: string }> = {
   pending: { label: "검토중", className: "bg-secondary text-secondary-foreground" },
   approved: { label: "승인", className: "bg-primary/15 text-primary border-primary/30" },
-  rejected: { label: "반려", className: "bg-destructive/10 text-destructive border-destructive/30" },
+  rejected: {
+    label: "반려",
+    className: "bg-destructive/10 text-destructive border-destructive/30",
+  },
 };
 
 function Admin() {
@@ -44,7 +50,7 @@ function Admin() {
   const load = useCallback(async () => {
     const { data } = await supabase
       .from("seminars")
-      .select("id,name,email,title,summary,status,created_at")
+      .select("id,name,email,title,summary,image_path,status,created_at")
       .order("created_at", { ascending: false });
     setItems((data ?? []) as Seminar[]);
     setLoading(false);
@@ -124,9 +130,7 @@ function Admin() {
                 대기 중인 신청이 없습니다.
               </Card>
             ) : (
-              pending.map((s) => (
-                <AdminCard key={s.id} s={s} onSet={setStatus} />
-              ))
+              pending.map((s) => <AdminCard key={s.id} s={s} onSet={setStatus} />)
             )}
           </div>
         </section>
@@ -154,19 +158,34 @@ function AdminCard({
   onSet: (id: string, status: Seminar["status"]) => void;
 }) {
   const m = STATUS_META[s.status];
+  const imageUrl = s.image_path
+    ? supabase.storage.from(IMAGE_BUCKET).getPublicUrl(s.image_path).data.publicUrl
+    : null;
+
   return (
     <Card className="p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <h3 className="font-display text-xl leading-tight">{s.title}</h3>
-            <Badge variant="outline" className={m.className}>{m.label}</Badge>
+            <Badge variant="outline" className={m.className}>
+              {m.label}
+            </Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {s.name} · {s.email} · {new Date(s.created_at).toLocaleDateString("ko-KR")}
           </p>
           {s.summary && (
             <p className="mt-3 text-sm leading-relaxed text-foreground/80">{s.summary}</p>
+          )}
+          {imageUrl && (
+            <a href={imageUrl} target="_blank" rel="noreferrer" className="mt-4 block w-fit">
+              <img
+                src={imageUrl}
+                alt={`${s.title} 대표 이미지`}
+                className="h-36 w-56 rounded-lg border border-border object-cover transition-opacity hover:opacity-90"
+              />
+            </a>
           )}
         </div>
         <div className="flex gap-2">
